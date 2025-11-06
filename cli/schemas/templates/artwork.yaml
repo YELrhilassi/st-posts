@@ -1,0 +1,30 @@
+title:
+  type: str
+  required: true
+  prompt: "Enter artwork title"
+description:
+  type: str
+  required: true
+  prompt: "Enter artwork description"
+category:
+  type: str
+  required: true
+  prompt: "Enter artwork category"
+tags:
+  type: list
+  required: false
+  prompt: "Enter artwork tags (comma-separated)"
+image:
+  type: str
+  required: true
+  prompt: "Enter artwork image URL"
+  format: image
+imageAlt:
+  type: str
+  required: true
+  prompt: "Enter artwork image alt text"
+publishedAt:
+  type: str
+  required: true
+  prompt: "Enter artwork publication date (YYYY-MM-DD)"
+  format: date

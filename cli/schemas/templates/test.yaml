@@ -1,0 +1,14 @@
+title:
+  prompt: Enter the title
+  type: str
+  required: true
+category:
+  prompt: Select a category
+  type: str
+  enum: ["blog", "news", "tutorial"]
+  required: true
+status:
+  prompt: Select the status
+  type: str
+  enum: ["draft", "published", "archived"]
+  default: "draft"

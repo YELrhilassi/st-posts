@@ -1,0 +1,17 @@
+id: 3
+slug: me
+title: me
+publishedAt: '2025-11-06T14:00:35.736029'
+subtitle: null
+description: me
+category: me
+tags: []
+featured: false
+image: about-profile.png
+imageAlt: 'null'
+related_project: null
+sections:
+- id: 1
+  text: mmeee
+  image: null
+  imageAlt: null

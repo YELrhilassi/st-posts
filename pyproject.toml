@@ -1,0 +1,7 @@
+[tool.pyright]
+include = ["**/*.py"]
+reportMissingImports = true
+reportMissingTypeStubs = false
+reportUnusedExpression = true
+reportUnusedVariable = true
+reportUnusedImport = true

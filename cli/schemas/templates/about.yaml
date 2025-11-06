@@ -1,0 +1,24 @@
+title:
+  type: str
+  required: true
+  prompt: "Enter about page title"
+h1:
+  type: str
+  required: true
+  prompt: "Enter about page H1"
+description:
+  type: str
+  required: true
+  prompt: "Enter about page description"
+image:
+  type: str
+  required: true
+  prompt: "Enter about page image URL"
+imageAlt:
+  type: str
+  required: true
+  prompt: "Enter about page image alt text"
+formFooter:
+  type: str
+  required: false
+  prompt: "Enter form footer text"

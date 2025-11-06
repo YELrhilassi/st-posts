@@ -1,0 +1,63 @@
+
+title:
+  type: str
+  required: true
+  prompt: "Enter project title"
+subtitle:
+  type: str
+  required: false
+  prompt: "Enter project subtitle"
+description:
+  type: str
+  required: true
+  prompt: "Enter project description"
+category:
+  type: str
+  required: true
+  prompt: "Enter project category"
+tags:
+  type: list
+  required: false
+  prompt: "Enter project tags (comma-separated)"
+featured:
+  type: bool
+  required: false
+  prompt: "Is this a featured project?"
+  default: false
+image:
+  type: str
+  required: false
+  prompt: "Enter project image URL"
+  format: image
+imageAlt:
+  type: str
+  required: true
+  prompt: "Enter project image alt text"
+publishedAt:
+  type: str
+  required: true
+  prompt: "Enter project publication date (YYYY-MM-DD)"
+  format: date
+related_project:
+  type: str
+  required: false
+  prompt: "Link to a related project"
+  format: link
+  linked_type: project
+sections:
+  type: list
+  required: true
+  schema:
+    id:
+      type: int
+      required: true
+    text:
+      type: str
+      required: true
+    image:
+      type: str
+      required: false
+      format: image
+    imageAlt:
+      type: str
+      required: false

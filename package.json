@@ -4,26 +4,14 @@
   "type": "module",
   "main": "",
   "scripts": {
-    "build":"node ./scripts/auto-insert-ids.js" 
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "pyright": "./cli/.venv/bin/python -m pyright",
+    "cli": "./cli/.venv/bin/python -m cli.main"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/YELrhilassi/st-posts.git"
-  },
+  "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/YELrhilassi/st-posts/issues"
-  },
-  "homepage": "https://github.com/YELrhilassi/st-posts#readme",
-  "description": "",
   "devDependencies": {
-    "@types/node": "^24.1.0",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.3"
-  },
-  "dependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "js-yaml": "^4.1.0"
+    "pyright": "^1.1.334"
   }
 }
