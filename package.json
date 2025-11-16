@@ -6,12 +6,17 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "pyright": "./cli/.venv/bin/python -m pyright",
-    "cli": "./cli/.venv/bin/python -m cli.main"
+    "cli": "./cli.sh",
+    "build:schemas": "tsc --project tsconfig.schemas.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "pyright": "^1.1.334"
+    "pyright": "^1.1.334",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.3.3",
+    "zod": "^3.22.4"
   }
 }

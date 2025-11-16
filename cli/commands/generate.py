@@ -1,46 +1,70 @@
 import os
 import click
-import datetime
-from rich.prompt import Prompt
-from cli.exceptions import DuplicateSlugError
-from cli.utils import console, _get_unique_slug, _create_content_file, _prompt_for_data
-from cli.id_manager import id_manager, slugify
-from cli.constants import CONTENT_DIR, SCHEMAS_DIR
+from rich.console import Console
+import yaml
 
+console = Console()
 
-def get_available_schemas():
-    templates_dir = os.path.join(SCHEMAS_DIR, 'templates')
+def get_content_types():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    templates_dir = os.path.join(script_dir, '..', 'schemas', 'templates')
     return [f.replace('.yaml', '') for f in os.listdir(templates_dir) if f.endswith('.yaml')]
+
+def generate_markdown_template(schema_content, type):
+    lines = [f'# Template for {type} content\n']
+    lines.append('This file describes the required fields and their types for creating new content.\n')
+
+    properties = schema_content.get('properties', {})
+    required_fields = schema_content.get('required', [])
+
+    for prop_name, prop_details in properties.items():
+        is_required = prop_name in required_fields
+        prop_type = prop_details.get('type', 'any')
+        lines.append(f'## `{prop_name}`')
+        lines.append(f'- **Type**: `{prop_type}`')
+        lines.append(f'- **Required**: {"Yes" if is_required else "No"}')
+        if 'items' in prop_details:
+            items = prop_details['items']
+            item_type = items.get('type', 'any')
+            lines.append(f'- **Items (for arrays)**: `{item_type}`')
+            if 'properties' in items:
+                lines.append('  - **Object Properties**:')
+                for sub_prop_name, sub_prop_details in items['properties'].items():
+                    sub_is_required = sub_prop_name in items.get('required', [])
+                    sub_prop_type = sub_prop_details.get('type', 'any')
+                    lines.append(f'    - `{sub_prop_name}`: type `{sub_prop_type}`, required: {"Yes" if sub_is_required else "No"}')
+
+    return "\n".join(lines)
 
 
 @click.command()
-@click.option('--type', type=click.Choice(get_available_schemas()), required=True,
-              help='Type of content to generate.')
+@click.option('--type', type=click.Choice(get_content_types()), required=True,
+              help='Type of content to generate a template for.')
 def generate(type):
-    """Generates a new content file based on a schema."""
-    console.print(f"[bold green]Generating new {type} content...[/bold green]")
+    """Generates a markdown template for a content type."""
+    console.print(f"[bold blue]Generating template for {type}...[/bold blue]")
 
-    data = _prompt_for_data(type)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.join(script_dir, '..', '..')
+    schema_path = os.path.join(project_root, 'cli', 'schemas', 'templates', f'{type}.yaml')
+    output_dir = os.path.join(project_root, 'content', type)
+    output_path = os.path.join(output_dir, '_template.md')
 
-    while True:
-        slug = Prompt.ask("Enter slug", default=slugify(data.get('title', '')))
-        if not slug:
-            console.print("[bold red]Error:[/bold red] Slug cannot be empty.")
-            continue
-        try:
-            output_dir = os.path.join(CONTENT_DIR, type)
-            _get_unique_slug(slug, type, output_dir)
-            break
-        except DuplicateSlugError as e:
-            console.print(f"[bold red]Error:[/bold red] {e}")
-            console.print("[bold yellow]Please try again with a different slug.[/bold yellow]")
+    if not os.path.exists(schema_path):
+        console.print(f"[bold red]Error:[/bold red] Schema not found at {schema_path}")
+        return
 
-    data['slug'] = slug
-    data['id'] = id_manager.get_next_id(type)
-    data['publishedAt'] = datetime.datetime.now().isoformat()
+    os.makedirs(output_dir, exist_ok=True)
 
-    output_dir = os.path.join(CONTENT_DIR, type)
-    file_path = _create_content_file(data, output_dir)
+    with open(schema_path, 'r') as f:
+        schema_content = yaml.safe_load(f)
 
-    console.print(f"[bold green]Successfully generated {type} content at:[/bold green] "
-                  f"[cyan]{file_path}[/cyan]")
+    markdown_content = generate_markdown_template(schema_content, type)
+
+    with open(output_path, 'w') as f:
+        f.write(markdown_content)
+
+    console.print(f"[bold green]Successfully generated template at {output_path}[/bold green]")
+
+if __name__ == '__main__':
+    generate()

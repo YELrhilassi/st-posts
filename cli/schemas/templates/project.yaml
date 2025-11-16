@@ -1,63 +1,69 @@
+# This is a template for a project.
+# It is used to generate a Zod schema for validation.
 
-title:
-  type: str
-  required: true
-  prompt: "Enter project title"
-subtitle:
-  type: str
-  required: false
-  prompt: "Enter project subtitle"
-description:
-  type: str
-  required: true
-  prompt: "Enter project description"
-category:
-  type: str
-  required: true
-  prompt: "Enter project category"
-tags:
-  type: list
-  required: false
-  prompt: "Enter project tags (comma-separated)"
-featured:
-  type: bool
-  required: false
-  prompt: "Is this a featured project?"
-  default: false
-image:
-  type: str
-  required: false
-  prompt: "Enter project image URL"
-  format: image
-imageAlt:
-  type: str
-  required: true
-  prompt: "Enter project image alt text"
-publishedAt:
-  type: str
-  required: true
-  prompt: "Enter project publication date (YYYY-MM-DD)"
-  format: date
-related_project:
-  type: str
-  required: false
-  prompt: "Link to a related project"
-  format: link
-  linked_type: project
-sections:
-  type: list
-  required: true
-  schema:
-    id:
-      type: int
-      required: true
-    text:
-      type: str
-      required: true
-    image:
-      type: str
-      required: false
-      format: image
-    imageAlt:
-      type: str
-      required: false
+type: object
+properties:
+  id:
+    type: number
+  slug:
+    type: string
+  title:
+    type: string
+  subtitle:
+    type: string
+  type:
+    type: string
+  category:
+    type: string
+  tags:
+    type: array
+    items:
+      type: string
+  cover_image:
+    type: string
+  created_at:
+    type: string
+  updated_at:
+    type: string
+  sections:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: number
+        type:
+          type: string
+        title:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string # Can be a string or an image object #image:src
+        media:
+          type: array
+          items:
+            type: string
+        cta:
+          type: object
+          properties:
+            label:
+              type: string
+            link:
+              type: string
+          required:
+            - label
+            - link
+      required:
+        - id
+        - type
+        - paragraphs
+required:
+  - id
+  - slug
+  - title
+  - type
+  - category
+  - created_at
+  - updated_at
+  - sections

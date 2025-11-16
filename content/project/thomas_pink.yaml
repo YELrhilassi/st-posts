@@ -1,0 +1,35 @@
+id: 1
+slug: thomas_pink
+title: "Thomas Pink"
+subtitle: "Visualizing Web Experience"
+type: "case_study"
+category: "case study"
+tags: ["UX", "eCommerce", "Brand Experience", "Apply Digital"]
+cover_image: "thomas_pink_hero.jpg"
+created_at: "2024-05-01"
+updated_at: "2024-05-01"
+
+sections:
+  - id: 0
+    type: "hero"
+    paragraphs:
+      - 'Thomas Pink is a luxury shirt retailer with global name recognition. The objective for this project is to design compelling assets, including hero images, cover pictures, infographics with stats and more, highlighting Apply Digital’s contribution to the noticeable improvement of the customer web experience and sales'
+      - 'This case study was designed during the time when Apply Digital was rebranding, as one of the first few published case studies, fortunately this piece has successfully stood out and being taken as design inspiration for the other case studies that follow later. '
+    media:
+      - "https://placehold.co/750x440/jpg"
+      - "https://placehold.co/750x440/jpg"
+      - "https://placehold.co/750x440/jpg"
+      - "https://placehold.co/750x440/jpg"
+
+  - id: 1
+    title: "process"
+    type: "section"
+    paragraphs:
+      - '#image:profile.png As the main designer of this, I took references from different high fashion editorial images, while learning how other eCommerce sites feature their products in an appealing, innovative layout. Hence, I can effectively represent how the product bridges between digital and physical shopping experiences. '
+      - 'The assets showcase how the new UX, strategy, and technology capabilities enhance the in-store and online shopping experience. I combined elements of the digital platform with their real-life products to illustrate this omnichannel connection. For instance, I emulated key elements from the checkout page and integrated them with a brand product model and shirt measurements to tell the story of product detail and purchase confirmation in a single, powerful visual.'
+    media:
+      - "thomas_pink_overview.jpg"
+    cta:
+      label: "Full Case Study"
+      link: "/case-studies/thomas-pink"
+
